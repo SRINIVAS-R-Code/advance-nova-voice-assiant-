@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova AI | Advanced Voice Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+
+  <!-- Stars bg -->
+  <div class="bg-canvas">
+    <div class="orb-glow-bg"></div>
+    <div id="stars"></div>
+  </div>
+
+  <div class="app">
+
+    <!-- TOP BAR -->
+    <div class="header">
+      <div class="header-dot"></div>
+      <span class="header-title">NOVA AI</span>
+      <span class="header-status idle" id="statusBadge">READY</span>
+    </div>
+
+    <!-- ORB - CENTER -->
+    <div class="orb-section">
+      <div style="display: flex; flex-direction: column; align-items: center;">
+        <div class="orb-scene idle" id="orbScene">
+
+          <!-- Wave rings (sonar style) -->
+          <div class="wave-ring r1"></div>
+          <div class="wave-ring r2"></div>
+          <div class="wave-ring r3"></div>
+          <div class="wave-ring r4"></div>
+
+          <!-- Dotted accent ring -->
+          <div class="wave-ring dotted r2"></div>
+          <div class="wave-ring dotted r3"></div>
+
+          <!-- Main orb sphere -->
+          <div class="orb-sphere" onclick="toggleMic()">
+            <div class="orb-sphere-inner idle" id="orbInner">
+              <div class="orb-shine"></div>
+              <div class="orb-waveform" id="waveform">
+                <div class="wv"></div>
+                <div class="wv"></div>
+                <div class="wv"></div>
+                <div class="wv"></div>
+                <div class="wv"></div>
+                <div class="wv"></div>
+                <div class="wv"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Label below orb -->
+        <div class="orb-status-label" id="orbLabel">
+          Tap to activate · Auto-listening on
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM AREA -->
+    <div style="width: 100%; max-width: 650px;">
+      <!-- Chat bubbles -->
+      <div class="chat-area" id="chatArea">
+        <div id="chatEnd"></div>
+      </div>
+
+      <!-- Input bar -->
+      <div class="input-row">
+        <button class="icon-btn mic-off" id="micBtn" onclick="toggleMic()">🎤</button>
+        <input type="text" id="textInput" placeholder="Ask anything..."
+               onkeydown="if(event.key==='Enter') sendText()"/>
+        <button class="icon-btn send" onclick="sendText()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </div>
+      <p class="footer-hint">Voice input active · Speak naturally for best results</p>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
